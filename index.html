@@ -86,4 +86,361 @@
       flex: 0 0 100%;
       scroll-snap-align: start;
     }
-    .card-body { padding: 12px 14px; display: flex;
+    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .price { font-size: 19px; font-weight: 800; color: var(--navy); }
+    .title { font-size: 15px; font-weight: 700; }
+    .desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding-top: 4px;
+    }
+    .like-btn {
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stars button {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #F59E0B;
+      cursor: pointer;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .btn {
+      text-align: center;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .btn-call { background: var(--navy-soft); }
+    .btn-wa { background: var(--whatsapp); }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+    .panel.active { display: block; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 15px;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .danger-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #FCA5A5;
+      border-radius: 8px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      z-index: 30;
+    }
+    nav.bottom-nav button {
+      padding: 12px;
+      border: none;
+      background: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    nav.bottom-nav button.active {
+      color: var(--navy);
+      border-top: 3px solid var(--gold);
+    }
+    .notice {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Giras Saree Factory</h1>
+      <p>होलसेल साड़ी कैटलॉग • डायरेक्ट WhatsApp &amp; Call</p>
+    </div>
+    <button class="share-btn" onclick="shareCatalog()">शेयर करें</button>
+  </header>
+
+  <main class="container">
+    <section id="catalogView">
+      <input id="searchInput" class="search-box" type="search" placeholder="साड़ी का नाम या रेट खोजें..." oninput="renderCatalog()" />
+      <div id="catalogGrid" class="grid"></div>
+    </section>
+
+    <section id="adminView" class="panel">
+      <div class="notice">
+        <strong>नोट:</strong> अभी यह कैटलॉग आपके ब्राउज़र स्टोरेज में सेव होता है। हर ग्राहक को बिना लॉगिन के लाइव साड़ियाँ दिखाने के लिए Firebase/Backend जोड़ना होगा।
+      </div>
+
+      <div id="pinGate">
+        <div class="field">
+          <label for="pinInput">एडमिन PIN डालें (डिफ़ॉल्ट: 1234)</label>
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="1234" />
+        </div>
+        <button class="primary-btn" onclick="unlockAdmin()">अनलॉक करें</button>
+      </div>
+
+      <form id="addForm" style="display:none;" onsubmit="addSaree(event)">
+        <h2 style="font-size:17px; margin-bottom:12px;">नई साड़ी जोड़ें</h2>
+        <div class="field">
+          <label for="sareeName">साड़ी का नाम</label>
+          <input id="sareeName" required placeholder="जैसे: Banarasi Silk Saree" />
+        </div>
+        <div class="field">
+          <label for="sareePrice">होलसेल प्राइस (₹)</label>
+          <input id="sareePrice" type="number" required placeholder="650" />
+        </div>
+        <div class="field">
+          <label for="sareePhone">WhatsApp / कॉल नंबर (10 अंक)</label>
+          <input id="sareePhone" type="tel" required placeholder="9876543210" />
+        </div>
+        <div class="field">
+          <label for="sareeDesc">विवरण (MOQ, फैब्रिक, ब्लाउज़)</label>
+          <textarea id="sareeDesc" rows="3" placeholder="6 पीस सेट, सॉफ्ट फिनिश, रनिंग ब्लाउज़"></textarea>
+        </div>
+        <div class="field">
+          <label for="sareePhotos">फ़ोटो चुनें (अधिकतम 3)</label>
+          <input id="sareePhotos" type="file" accept="image/*" multiple />
+        </div>
+        <button class="primary-btn" type="submit">पब्लिश करें</button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="tabCatalog" class="active" onclick="switchTab('catalog')">कैटलॉग</button>
+    <button id="tabAdmin" onclick="switchTab('admin')">नई साड़ी डालें</button>
+  </nav>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const STORAGE_KEY = "giras_saree_catalog_v1";
+
+    const DEFAULT_ITEMS = [
+      {
+        id: "demo-1",
+        name: "Giras Special Georgette Saree",
+        price: 599,
+        phone: "919999999999",
+        desc: "होलसेल सेट उपलब्ध, लेस बॉर्डर फिनिशिंग के साथ।",
+        photos: [],
+        likes: 0,
+        rating: 5
+      }
+    ];
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_ITEMS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_ITEMS];
+      } catch {
+        return [...DEFAULT_ITEMS];
+      }
+    }
+
+    function saveItems(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    let items = loadItems();
+    let isAdminUnlocked = false;
+
+    function switchTab(tab) {
+      const isCatalog = tab === "catalog";
+      document.getElementById("catalogView").style.display = isCatalog ? "block" : "none";
+      document.getElementById("adminView").classList.toggle("active", !isCatalog);
+      document.getElementById("tabCatalog").classList.toggle("active", isCatalog);
+      document.getElementById("tabAdmin").classList.toggle("active", !isCatalog);
+      if (isCatalog) renderCatalog();
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        alert("गलत PIN। डिफ़ॉल्ट PIN 1234 है।");
+        return;
+      }
+      isAdminUnlocked = true;
+      document.getElementById("pinGate").style.display = "none";
+      document.getElementById("addForm").style.display = "block";
+    }
+
+    function readFilesAsDataUrls(files, limit = 3) {
+      const chosen = Array.from(files).slice(0, limit);
+      return Promise.all(
+        chosen.map(file => new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        }))
+      );
+    }
+
+    async function addSaree(e) {
+      e.preventDefault();
+      const name = document.getElementById("sareeName").value.trim();
+      const price = Number(document.getElementById("sareePrice").value);
+      const phone = document.getElementById("sareePhone").value.replace(/\D/g, "");
+      const desc = document.getElementById("sareeDesc").value.trim();
+      const files = document.getElementById("sareePhotos").files;
+      const photos = files.length ? await readFilesAsDataUrls(files, 3) : [];
+
+      const cleanPhone = phone.length === 10 ? "91" + phone : phone;
+
+      items.unshift({
+        id: "saree-" + Date.now(),
+        name,
+        price,
+        phone: cleanPhone,
+        desc,
+        photos,
+        likes: 0,
+        rating: 5
+      });
+      saveItems(items);
+      e.target.reset();
+      alert("साड़ी सेव हो गई!");
+      switchTab("catalog");
+    }
+
+    function toggleLike(id) {
+      items = items.map(it => it.id === id ? { ...it, likes: (it.likes || 0) + 1 } : it);
+      saveItems(items);
+      renderCatalog();
+    }
+
+    function setRating(id, rating) {
+      items = items.map(it => it.id === id ? { ...it, rating } : it);
+      saveItems(items);
+      renderCatalog();
+    }
+
+    function deleteSaree(id) {
+      if (!isAdminUnlocked) return;
+      items = items.filter(it => it.id !== id);
+      saveItems(items);
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const grid = document.getElementById("catalogGrid");
+      const filtered = items.filter(it =>
+        !q ||
+        it.name.toLowerCase().includes(q) ||
+        String(it.price).includes(q) ||
+        (it.desc || "").toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = filtered.map(it => {
+        const waText = encodeURIComponent(`नमस्ते, मुझे "${it.name}" (₹${it.price}) की जानकारी चाहिए।`);
+        const imgs = (it.photos && it.photos.length)
+          ? it.photos.map(src => `<img src="${src}" alt="${escapeHtml(it.name)}" />`).join("")
+          : `<div style="height:220px;display:flex;align-items:center;justify-content:center;color:#CBD5E1;width:100%;">फ़ोटो उपलब्ध नहीं</div>`;
+
+        const starsHtml = [1,2,3,4,5].map(n =>
+          `<button onclick="setRating('${it.id}', ${n})">${n <= (it.rating || 5) ? "★" : "☆"}</button>`
+        ).join("");
+
+        return `
+          <article class="card">
+            <div class="photos">${imgs}</div>
+            <div class="card-body">
+              <div class="price">₹${Number(it.price).toLocaleString("en-IN")}</div>
+              <div class="title">${escapeHtml(it.name)}</div>
+              <div class="desc">${escapeHtml(it.desc || "")}</div>
+              <div class="meta-row">
+                <button class="like-btn" onclick="toggleLike('${it.id}')">♥ ${it.likes || 0}</button>
+                <div class="stars">${starsHtml}</div>
+              </div>
+              <div class="actions">
+                <a class="btn btn-call" href="tel:${it.phone}">कॉल करें</a>
+                <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${it.phone}?text=${waText}">WhatsApp</a>
+              </div>
+              ${isAdminUnlocked ? `<button class="danger-btn" onclick="deleteSaree('${it.id}')">हटाएं</button>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    async function shareCatalog() {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Giras Saree Factory", url });
+          return;
+        } catch {}
+      }
+      navigator.clipboard?.writeText(url);
+      alert("लिंक कॉपी हो गया!");
+    }
+
+    renderCatalog();
+  </script>
+</body>
+</html>
