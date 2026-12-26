@@ -1,0 +1,21 @@
+{
+  "name": "Giras Fashion Factory",
+  "short_name": "Giras Factory",
+  "start_url": "/giras-saree-factory/",
+  "scope": "/giras-saree-factory/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8b155b",
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/8b155b/ffffff?text=G",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://placehold.co/512x512/8b155b/ffffff?text=Giras",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
