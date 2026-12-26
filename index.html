@@ -1,452 +1,2237 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giras Saree Factory — All-India Wholesale Catalog</title>
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Giras Fashion Factory - Wholesale B2B Marketplace</title>
   <style>
     :root {
-      --navy: #0F172A;
-      --navy-soft: #1E293B;
-      --gold: #D97706;
-      --whatsapp: #16A34A;
-      --bg: #F8FAFC;
+      --primary: #F43397;
+      --primary-dark: #D81B7E;
+      --primary-light: #FCE7F3;
+      --plum: #570D48;
+      --emerald: #038D63;
+      --emerald-light: #E6F6F1;
+      --bg: #F4F5F7;
       --card: #FFFFFF;
-      --text: #0F172A;
-      --muted: #64748B;
-      --border: #E2E8F0;
+      --text: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.14);
+      --radius-card: 15px;
+      --radius-pill: 999px;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: var(--font);
+      background: #E5E7EB;
       color: var(--text);
-      padding-bottom: 76px;
+      line-height: 1.4;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
     }
-    header {
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 90px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+      overflow-x: hidden;
+    }
+
+    /* Sticky Header */
+    .header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: var(--navy);
-      color: #fff;
-      padding: 14px 16px;
+      z-index: 40;
+      background: var(--card);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      padding: 12px 14px 10px;
+    }
+
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
     }
-    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
-    .brand p { font-size: 12px; color: #CBD5E1; }
-    .share-btn {
-      background: var(--gold);
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--plum));
       color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(244, 51, 151, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--plum);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.3px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #F3F4F6;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+    }
+
+    .status-dot.live {
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(3, 141, 99, 0.2);
+    }
+
+    .sell-pill-btn {
       border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(244, 51, 151, 0.25);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
-    .search-box {
+
+    .sell-pill-btn:active { transform: scale(0.95); }
+
+    /* Search Bar */
+    .search-wrap {
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .search-input {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: #F9FAFB;
+      padding: 0 36px 0 38px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
       background: #fff;
-      font-size: 15px;
-      margin-bottom: 14px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
     }
-    .card {
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #E5E7EB;
+      color: var(--text);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Circular Category Bar */
+    .cat-strip {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+      padding: 12px 10px 10px;
+      display: flex;
+      gap: 11px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-item {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      width: 68px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
     }
-    .photos {
+
+    .cat-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #F9A8D4, #C4B5FD, #FDE68A);
       display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      background: #0F172A;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .photos img {
+
+    .cat-item.active .cat-ring {
+      background: linear-gradient(135deg, var(--primary), var(--plum));
+      box-shadow: 0 4px 12px rgba(244, 51, 151, 0.35);
+      transform: scale(1.06);
+    }
+
+    .cat-circle {
       width: 100%;
-      height: 260px;
-      object-fit: cover;
-      flex: 0 0 100%;
-      scroll-snap-align: start;
+      height: 100%;
+      border-radius: 50%;
+      background: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
     }
-    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .price { font-size: 19px; font-weight: 800; color: var(--navy); }
-    .title { font-size: 15px; font-weight: 700; }
-    .desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
-    .meta-row {
+
+    .cat-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .cat-item.active .cat-label {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Quick Sort & Filter Chips */
+    .sort-strip {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sort-strip::-webkit-scrollbar { display: none; }
+
+    .sort-chip {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .sort-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Promo Banner */
+    .promo-banner {
+      margin: 10px 12px 8px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: linear-gradient(125deg, var(--plum) 0%, #8B1564 45%, var(--primary) 100%);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
-      padding-top: 4px;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
     }
-    .like-btn {
-      background: #FEF2F2;
-      color: #DC2626;
-      border: 1px solid #FECACA;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .stars button {
-      background: none;
-      border: none;
-      font-size: 18px;
-      color: #F59E0B;
-      cursor: pointer;
-    }
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-    .btn {
-      text-align: center;
-      text-decoration: none;
-      padding: 10px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-    }
-    .btn-call { background: var(--navy-soft); }
-    .btn-wa { background: var(--whatsapp); }
 
-    .panel {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: none;
+    .promo-banner::after {
+      content: '';
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
     }
-    .panel.active { display: block; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 15px;
-    }
-    .primary-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: var(--navy);
-      color: #fff;
-      font-size: 15px;
+
+    .promo-tag {
+      display: inline-block;
+      font-size: 10px;
       font-weight: 700;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 5px;
+      letter-spacing: 0.4px;
     }
-    .danger-btn {
-      margin-top: 8px;
+
+    .promo-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .promo-sub {
+      font-size: 11px;
+      opacity: 0.92;
+      margin-top: 3px;
+    }
+
+    .promo-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px 10px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* 2-Column Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0 12px 18px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .product-card:active { transform: scale(0.98); }
+
+    .card-img-wrap {
+      position: relative;
       width: 100%;
-      padding: 8px;
-      border: 1px solid #FCA5A5;
-      border-radius: 8px;
-      background: #FEF2F2;
-      color: #B91C1C;
-      font-weight: 600;
+      aspect-ratio: 4 / 5;
+      background: #F3F4F6;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photos-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(17, 24, 39, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .heart-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: #9CA3AF;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
       cursor: pointer;
     }
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+
+    .heart-btn.liked { color: var(--primary); }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 34px;
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .card-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-price-unit {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .moq-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--plum);
+      background: var(--primary-light);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .cat-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: #4B5563;
+      background: #F3F4F6;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 8px;
+      gap: 6px;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .city-text {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 46px 24px;
+    }
+
+    .empty-icon {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .empty-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .empty-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Panels & Forms */
+    .panel {
+      margin: 12px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .form-label span { color: var(--primary); }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font);
+      color: var(--text);
+      background: #F9FAFB;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
       background: #fff;
-      border-top: 1px solid var(--border);
+    }
+
+    .form-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      z-index: 30;
+      gap: 10px;
     }
-    nav.bottom-nav button {
-      padding: 12px;
-      border: none;
-      background: none;
-      font-size: 14px;
+
+    /* 5-Photo Upload Slots */
+    .photo-slots {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .photo-slot {
+      aspect-ratio: 1 / 1.15;
+      border-radius: 10px;
+      border: 1.5px dashed #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      font-size: 10px;
       font-weight: 700;
-      color: var(--muted);
+      color: #64748B;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slot-remove {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 24, 39, 0.8);
+      color: #fff;
+      font-size: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      flex: 1;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-soft {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #F3F4F6;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .url-row {
+      display: none;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .url-row.show { display: flex; }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(244, 51, 151, 0.28);
+      transition: transform 0.15s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-emerald {
+      width: 100%;
+      border: none;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 12px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
     }
-    nav.bottom-nav button.active {
-      color: var(--navy);
-      border-top: 3px solid var(--gold);
+
+    /* Profile Hero */
+    .profile-hero {
+      margin: 12px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--plum), #7E1D68);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
     }
-    .notice {
+
+    .profile-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .profile-info h3 { font-size: 16px; font-weight: 800; }
+    .profile-info p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+
+    /* Accordion */
+    .accordion-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .accordion-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .accordion-body.open { display: block; }
+
+    /* Fixed 4-Tab Rounded Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 26px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      z-index: 50;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 8px;
+      border-radius: 18px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .nav-btn .nav-icon { font-size: 19px; line-height: 1; }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 3px;
+      right: 16px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+
+    .nav-badge.show { display: flex; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.62);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      background: var(--card);
+      border-radius: 22px 22px 0 0;
+      overflow-y: auto;
+      position: relative;
+      animation: slideUp 0.22s ease-out;
+      padding-bottom: 92px;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .icon-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #F3F4F6;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 5-Photo Interactive Gallery */
+    .gallery-main {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      background: #F3F4F6;
+      overflow: hidden;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-prev { left: 10px; }
+    .gallery-next { right: 10px; }
+
+    .gallery-counter {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(17, 24, 39, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .gallery-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .g-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transition: all 0.2s;
+    }
+
+    .g-dot.active {
+      width: 18px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px 14px 4px;
+    }
+
+    .g-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: all 0.15s;
+    }
+
+    .g-thumb.active {
+      border-color: var(--primary);
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .g-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body { padding: 12px 16px; }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .modal-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .modal-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .spec-grid {
+      margin-top: 14px;
+      background: #F9FAFB;
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      row-gap: 8px;
+      column-gap: 8px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+    }
+
+    .spec-k { color: var(--text-muted); font-weight: 600; }
+    .spec-v { color: var(--text); font-weight: 700; }
+
+    /* Interactive 5-Star Rating */
+    .rate-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
       background: #FFFBEB;
       border: 1px solid #FDE68A;
-      color: #92400E;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
+
+    .stars-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    .star-btn {
+      border: none;
+      background: none;
+      font-size: 22px;
+      color: #D1D5DB;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .star-btn.lit { color: #F59E0B; }
+
+    .seller-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .seller-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--plum);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .modal-actions-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      padding: 11px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      z-index: 90;
+    }
+
+    .btn-call {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 12px 10px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-whatsapp {
+      text-decoration: none;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 12px 10px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-share {
+      border: 1.5px solid var(--border);
+      background: #F9FAFB;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #111827;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      z-index: 130;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>Giras Saree Factory</h1>
-      <p>होलसेल साड़ी कैटलॉग • डायरेक्ट WhatsApp &amp; Call</p>
+  <div class="app-shell">
+    <div id="toast" class="toast">Saved!</div>
+
+    <!-- Sticky Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo">GF</div>
+          <div>
+            <div class="brand-title">Giras Fashion Factory</div>
+            <div class="brand-meta">
+              <span class="brand-badge">Wholesale B2B</span>
+              <span class="status-pill" id="sync-status-pill">
+                <span class="status-dot" id="sync-dot"></span>
+                <span id="sync-text">Local Mode</span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <button class="sell-pill-btn" onclick="switchTab('sell')">+ Sell</button>
+      </div>
+      <div class="search-wrap" id="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search sarees, kurtis, suits, lehengas, sellers..."
+          oninput="handleSearch(this.value)"
+        />
+        <button id="search-clear" class="search-clear" onclick="clearSearch()">&#10005;</button>
+      </div>
+    </header>
+
+    <!-- 1. HOME VIEW -->
+    <main id="view-home" class="view active">
+      <div class="cat-strip" id="cat-strip"></div>
+
+      <div class="sort-strip" id="sort-strip">
+        <button class="sort-chip active" data-sort="all" onclick="setSort('all')">All</button>
+        <button class="sort-chip" data-sort="latest" onclick="setSort('latest')">Latest</button>
+        <button class="sort-chip" data-sort="price_asc" onclick="setSort('price_asc')">Price: Low to High</button>
+        <button class="sort-chip" data-sort="price_desc" onclick="setSort('price_desc')">Price: High to Low</button>
+      </div>
+
+      <div class="promo-banner">
+        <div>
+          <span class="promo-tag">DIRECT FACTORY RATES</span>
+          <div class="promo-title">All India Wholesale Clothing Hub</div>
+          <div class="promo-sub">5 photos per item &bull; Zero commission B2B</div>
+        </div>
+        <div class="promo-icon-box">&#128666;</div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title" id="feed-heading">Wholesale Catalog</div>
+        <div class="section-count" id="feed-count">0 Items</div>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+
+      <div id="empty-home" class="empty-state" style="display:none;">
+        <div class="empty-icon">&#128230;</div>
+        <div class="empty-title">No matching items</div>
+        <div class="empty-sub">Try clearing your search or selecting All categories.</div>
+        <button class="sell-pill-btn" style="margin:14px auto 0;" onclick="resetFilters()">Show All Items</button>
+      </div>
+    </main>
+
+    <!-- 2. SAVED / WISHLIST VIEW -->
+    <main id="view-saved" class="view">
+      <div class="section-head" style="padding-top:14px;">
+        <div class="section-title">Saved Wishlist</div>
+        <div class="section-count" id="saved-count">0 Saved</div>
+      </div>
+      <div class="product-grid" id="saved-grid"></div>
+      <div id="empty-saved" class="empty-state">
+        <div class="empty-icon">&#10084;</div>
+        <div class="empty-title">No saved items yet</div>
+        <div class="empty-sub">Tap the heart icon on any clothing card to shortlist it.</div>
+        <button class="sell-pill-btn" style="margin:14px auto 0;" onclick="switchTab('home')">Browse Catalog</button>
+      </div>
+    </main>
+
+    <!-- 3. SELL / ADD CLOTHING ITEM VIEW -->
+    <main id="view-sell" class="view">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Add New Wholesale Item</span>
+          <span style="font-size:11px; color:var(--primary);">Up to 5 Photos</span>
+        </div>
+        <form onsubmit="publishItem(event)">
+          <div class="form-group">
+            <label class="form-label">Product Photos (1–5) <span>*</span></label>
+            <div class="photo-slots" id="photo-slots"></div>
+            <div class="upload-actions">
+              <label class="btn-outline">
+                &#128247; Upload Photos
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="handleFileUpload(event)" />
+              </label>
+              <button type="button" class="btn-soft" onclick="toggleUrlRow()">&#128279; Paste URL</button>
+            </div>
+            <div class="url-row" id="url-row">
+              <input type="url" id="url-input" class="form-input" placeholder="https://example.com/photo.jpg" />
+              <button type="button" class="sell-pill-btn" onclick="addUrlPhoto()">Add</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Product Title <span>*</span></label>
+            <input type="text" id="f-title" class="form-input" required placeholder="e.g., Heavy Rayon Anarkali Kurti Set" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Category <span>*</span></label>
+              <select id="f-category" class="form-select">
+                <option value="Sarees">Sarees</option>
+                <option value="Kurtis">Kurtis</option>
+                <option value="Suits">Suits</option>
+                <option value="Lehengas">Lehengas</option>
+                <option value="Menswear">Menswear</option>
+                <option value="Kids Wear">Kids Wear</option>
+                <option value="Fabrics">Fabrics</option>
+                <option value="Dupattas">Dupattas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Wholesale Price (&#8377;) <span>*</span></label>
+              <input type="number" id="f-price" class="form-input" required min="10" placeholder="e.g., 380" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">MOQ <span>*</span></label>
+              <input type="text" id="f-moq" class="form-input" required placeholder="e.g., Min 6 pcs" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fabric <span>*</span></label>
+              <input type="text" id="f-fabric" class="form-input" required placeholder="e.g., Pure Cotton" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Sizes Available</label>
+              <input type="text" id="f-sizes" class="form-input" placeholder="M, L, XL, XXL" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Colors</label>
+              <input type="text" id="f-colors" class="form-input" placeholder="e.g., 6 Color Set" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Seller / Factory Name <span>*</span></label>
+              <input type="text" id="f-seller" class="form-input" required placeholder="e.g., Giras Textile" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">City <span>*</span></label>
+              <input type="text" id="f-city" class="form-input" required placeholder="e.g., Surat" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp Number <span>*</span></label>
+            <input type="tel" id="f-phone" class="form-input" required placeholder="e.g., 9876543210" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="f-desc" rows="2" class="form-textarea" placeholder="Dispatch timeline, packing, catalog details..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Publish Wholesale Item</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- 4. PROFILE, LIVE SYNC & TERMS VIEW -->
+    <main id="view-profile" class="view">
+      <div class="profile-hero">
+        <div class="profile-avatar" id="prof-avatar">GF</div>
+        <div class="profile-info">
+          <h3 id="prof-hero-name">Register Your Factory</h3>
+          <p id="prof-hero-meta">Manufacturer / Wholesaler Profile</p>
+        </div>
+      </div>
+
+      <!-- Seller Profile Form -->
+      <div class="panel">
+        <div class="panel-title">Manufacturer / Seller Profile</div>
+        <form onsubmit="saveProfile(event)">
+          <div class="form-group">
+            <label class="form-label">Your Name <span>*</span></label>
+            <input type="text" id="p-name" class="form-input" required placeholder="e.g., Rajesh Patel" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business / Factory Name <span>*</span></label>
+            <input type="text" id="p-business" class="form-input" required placeholder="e.g., Giras Fashion Factory" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">City <span>*</span></label>
+              <input type="text" id="p-city" class="form-input" required placeholder="e.g., Surat" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp Number <span>*</span></label>
+              <input type="tel" id="p-phone" class="form-input" required placeholder="9876543210" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Save Seller Profile</button>
+        </form>
+      </div>
+
+      <!-- Supabase Live Sync (Optional) -->
+      <div class="panel">
+        <div class="accordion-head" onclick="toggleAccordion('acc-supa')">
+          <span>&#9729; Supabase Live Sync (Optional)</span>
+          <span id="acc-supa-arrow">&#9662;</span>
+        </div>
+        <div class="accordion-body" id="acc-supa">
+          <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+            Connect your Supabase project to sync wholesale items live across all customers. Falls back cleanly to <strong>localStorage</strong> when offline or blank.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Supabase Project URL</label>
+            <input type="url" id="sb-url" class="form-input" placeholder="https://xxxx.supabase.co" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Supabase Anon Key</label>
+            <input type="password" id="sb-key" class="form-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Storage Bucket Name</label>
+            <input type="text" id="sb-bucket" class="form-input" value="catalog-photos" />
+          </div>
+          <div class="upload-actions">
+            <button type="button" class="btn-emerald" onclick="saveSupabaseConfig()">Save &amp; Sync Live</button>
+            <button type="button" class="btn-soft" onclick="clearSupabaseConfig()">Use Local</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terms & Privacy Policy -->
+      <div class="panel">
+        <div class="accordion-head" onclick="openTermsModal()">
+          <span>&#128220; Terms &amp; Privacy Policy (Hindi / English)</span>
+          <span>&#8250;</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fixed 4-Tab Rounded Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span class="nav-icon">&#127968;</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="saved" onclick="switchTab('saved')">
+        <span class="nav-icon">&#9829;</span>
+        <span>Saved</span>
+        <span id="nav-saved-badge" class="nav-badge">0</span>
+      </button>
+      <button class="nav-btn" data-tab="sell" onclick="switchTab('sell')">
+        <span class="nav-icon">&#10133;</span>
+        <span>Sell</span>
+      </button>
+      <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+        <span class="nav-icon">&#128100;</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- Product Detail & 5-Photo Gallery Modal -->
+    <div id="detail-modal" class="modal-backdrop" onclick="if(event.target.id==='detail-modal') closeModal()">
+      <div class="modal-sheet">
+        <div class="modal-top-bar">
+          <span style="font-size:13px; font-weight:800;" id="modal-top-cat">Wholesale Item</span>
+          <div style="display:flex; gap:8px;">
+            <button class="icon-circle-btn" id="modal-like-btn" onclick="toggleModalLike()">&#9825;</button>
+            <button class="icon-circle-btn" onclick="closeModal()">&#10005;</button>
+          </div>
+        </div>
+
+        <div class="gallery-main">
+          <img id="modal-main-img" src="" alt="Product Photo" />
+          <button class="gallery-nav gallery-prev" onclick="moveSlide(-1)">&#8249;</button>
+          <button class="gallery-nav gallery-next" onclick="moveSlide(1)">&#8250;</button>
+          <div class="gallery-dots" id="gallery-dots"></div>
+          <div class="gallery-counter" id="gallery-counter">1 / 5</div>
+        </div>
+
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+
+        <div class="modal-body">
+          <div class="modal-title" id="modal-title"></div>
+          <div class="modal-price-row">
+            <div>
+              <span class="modal-price" id="modal-price"></span>
+              <span style="font-size:12px; color:var(--text-muted); font-weight:600;"> / pc wholesale</span>
+            </div>
+            <span class="rating-badge" id="modal-rating"></span>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-k">MOQ</div>
+            <div class="spec-v" id="modal-moq" style="color:var(--plum);"></div>
+            <div class="spec-k">Fabric</div>
+            <div class="spec-v" id="modal-fabric"></div>
+            <div class="spec-k">Sizes</div>
+            <div class="spec-v" id="modal-sizes"></div>
+            <div class="spec-k">Colors</div>
+            <div class="spec-v" id="modal-colors"></div>
+            <div class="spec-k">Category</div>
+            <div class="spec-v" id="modal-cat-val"></div>
+          </div>
+
+          <!-- Interactive 5-Star Rating -->
+          <div class="rate-box">
+            <div>
+              <div style="font-size:12px; font-weight:800; color:#92400E;">Rate this Design</div>
+              <div style="font-size:10.5px; color:#B45309;" id="rate-label">Tap stars to rate quality</div>
+            </div>
+            <div class="stars-row" id="stars-row"></div>
+          </div>
+
+          <div class="seller-box">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="seller-badge" id="modal-seller-init">GF</div>
+              <div>
+                <div style="font-size:13px; font-weight:800;" id="modal-shop-name"></div>
+                <div style="font-size:11px; color:var(--text-muted);" id="modal-shop-city"></div>
+              </div>
+            </div>
+            <span style="font-size:10px; font-weight:700; color:var(--emerald); background:var(--emerald-light); padding:4px 9px; border-radius:999px;">
+              &#10003; Verified
+            </span>
+          </div>
+
+          <p id="modal-desc" style="margin-top:12px; font-size:12.5px; color:#4B5563; line-height:1.5;"></p>
+        </div>
+      </div>
+
+      <div class="modal-actions-bar">
+        <a id="btn-call" href="#" class="btn-call">&#128222; Call</a>
+        <a id="btn-wa" href="#" target="_blank" class="btn-whatsapp">&#128172; WhatsApp</a>
+        <button type="button" class="btn-share" onclick="shareActiveItem()">&#128279; Share</button>
+      </div>
     </div>
-    <button class="share-btn" onclick="shareCatalog()">शेयर करें</button>
-  </header>
 
-  <main class="container">
-    <section id="catalogView">
-      <input id="searchInput" class="search-box" type="search" placeholder="साड़ी का नाम या रेट खोजें..." oninput="renderCatalog()" />
-      <div id="catalogGrid" class="grid"></div>
-    </section>
+    <!-- Terms & Privacy Modal -->
+    <div id="terms-modal" class="modal-backdrop" onclick="if(event.target.id==='terms-modal') closeTermsModal()">
+      <div class="modal-sheet" style="padding-bottom:24px;">
+        <div class="modal-top-bar">
+          <span style="font-size:14px; font-weight:800;">Terms &amp; Privacy Policy</span>
+          <button class="icon-circle-btn" onclick="closeTermsModal()">&#10005;</button>
+        </div>
+        <div class="modal-body" style="font-size:12.5px; color:#374151; line-height:1.6;">
+          <h4 style="color:var(--plum); margin-bottom:4px;">1. MOQ (न्यूनतम ऑर्डर नियम)</h4>
+          <p style="margin-bottom:10px;">Giras Fashion Factory केवल B2B होलसेल के लिए है। हर आइटम पर तय MOQ (Minimum Order Quantity) के अनुसार सेट में ऑर्डर करना अनिवार्य है। सिंगल पीस रिटेल बिक्री उपलब्ध नहीं है।</p>
 
-    <section id="adminView" class="panel">
-      <div class="notice">
-        <strong>नोट:</strong> अभी यह कैटलॉग आपके ब्राउज़र स्टोरेज में सेव होता है। हर ग्राहक को बिना लॉगिन के लाइव साड़ियाँ दिखाने के लिए Firebase/Backend जोड़ना होगा।
+          <h4 style="color:var(--plum); margin-bottom:4px;">2. Dispatch Timeline (डिस्पैच समय)</h4>
+          <p style="margin-bottom:10px;">पेमेंट कन्फ़र्म होने के 24 से 48 कार्य घंटों के अंदर माल पैक करके ट्रांसपोर्ट या कूरियर को सौंप दिया जाता है।</p>
+
+          <h4 style="color:var(--plum); margin-bottom:4px;">3. LR Tracking (ट्रांसपोर्ट बिल्टी)</h4>
+          <p style="margin-bottom:10px;">डिस्पैच के तुरंत बाद खरीदार के WhatsApp नंबर पर LR कॉपी / बिल्टी और ट्रैकिंग डिटेल्स भेजी जाती हैं।</p>
+
+          <h4 style="color:var(--plum); margin-bottom:4px;">4. Return &amp; Defect Policy (रिटर्न / डैमेज पॉलिसी)</h4>
+          <p style="margin-bottom:10px;">रिटर्न या एक्सचेंज केवल मैन्युफैक्चरिंग डिफ़ेक्ट पर ही मान्य होगा। इसके लिए पार्सल खोलने का पूरा अनकट <strong>Opening Video</strong> 48 घंटों के अंदर WhatsApp पर भेजना ज़रूरी है।</p>
+
+          <h4 style="color:var(--plum); margin-bottom:4px;">5. Privacy (डेटा सुरक्षा)</h4>
+          <p>आपका प्रोफ़ाइल और लिस्टिंग डेटा सुरक्षित रूप से आपके डिवाइस (localStorage) या आपके द्वारा कनेक्ट किए गए Supabase प्रोजेक्ट में स्टोर रहता है।</p>
+        </div>
       </div>
+    </div>
+  </div>
 
-      <div id="pinGate">
-        <div class="field">
-          <label for="pinInput">एडमिन PIN डालें (डिफ़ॉल्ट: 1234)</label>
-          <input id="pinInput" type="password" inputmode="numeric" placeholder="1234" />
-        </div>
-        <button class="primary-btn" onclick="unlockAdmin()">अनलॉक करें</button>
-      </div>
+  <script>
+    const CATEGORIES = [
+      { id: 'All', label: 'All', icon: '&#10024;' },
+      { id: 'Sarees', label: 'Sarees', icon: '&#128088;' },
+      { id: 'Kurtis', label: 'Kurtis', icon: '&#128087;' },
+      { id: 'Suits', label: 'Suits', icon: '&#128090;' },
+      { id: 'Lehengas', label: 'Lehengas', icon: '&#128131;' },
+      { id: 'Menswear', label: 'Menswear', icon: '&#128084;' },
+      { id: 'Kids Wear', label: 'Kids Wear', icon: '&#129528;' },
+      { id: 'Fabrics', label: 'Fabrics', icon: '&#129525;' },
+      { id: 'Dupattas', label: 'Dupattas', icon: '&#129507;' }
+    ];
 
-      <form id="addForm" style="display:none;" onsubmit="addSaree(event)">
-        <h2 style="font-size:17px; margin-bottom:12px;">नई साड़ी जोड़ें</h2>
-        <div class="field">
-          <label for="sareeName">साड़ी का नाम</label>
-          <input id="sareeName" required placeholder="जैसे: Banarasi Silk Saree" />
-        </div>
-        <div class="field">
-          <label for="sareePrice">होलसेल प्राइस (₹)</label>
-          <input id="sareePrice" type="number" required placeholder="650" />
-        </div>
-        <div class="field">
-          <label for="sareePhone">WhatsApp / कॉल नंबर (10 अंक)</label>
-          <input id="sareePhone" type="tel" required placeholder="9876543210" />
-        </div>
-        <div class="field">
-          <label for="sareeDesc">विवरण (MOQ, फैब्रिक, ब्लाउज़)</label>
-          <textarea id="sareeDesc" rows="3" placeholder="6 पीस सेट, सॉफ्ट फिनिश, रनिंग ब्लाउज़"></textarea>
-        </div>
-        <div class="field">
-          <label for="sareePhotos">फ़ोटो चुनें (अधिकतम 3)</label>
-          <input id="sareePhotos" type="file" accept="image/*" multiple />
-        </div>
-        <button class="primary-btn" type="submit">पब्लिश करें</button>
-      </form>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button id="tabCatalog" class="active" onclick="switchTab('catalog')">कैटलॉग</button>
-    <button id="tabAdmin" onclick="switchTab('admin')">नई साड़ी डालें</button>
-  </nav>
-
-<script>
-  const ADMIN_PIN = "1234";
-  const SUPABASE_URL = "https://doweiqnagqcaheewdpeh.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JrCUFrElt87HkXJf95k5sA_wiXmaJL9";
-  const STORAGE_BUCKET = "catalog-photos";
-  const STORAGE_KEY = "giras_saree_catalog_v1";
-
-  const DEFAULT_ITEMS = [
-    {
-      id: "demo-1",
-      name: "Giras Special Georgette Saree",
-      price: 599,
-      phone: "919999999999",
-      desc: "होलसेल सेट उपलब्ध, लेस बॉर्डर फिनिशिंग के साथ।",
-      photos: [],
-      likes: 0,
-      rating: 5
+    function makeVisual(c1, c2, title, angle) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="480" height="600" fill="url(#g)" />
+          <circle cx="240" cy="240" r="145" fill="rgba(255,255,255,0.12)" />
+          <circle cx="240" cy="240" r="102" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="2.5" stroke-dasharray="10 7" />
+          <rect x="130" y="40" width="220" height="36" rx="18" fill="rgba(255,255,255,0.22)" />
+          <text x="240" y="63" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">${angle}</text>
+          <text x="240" y="242" font-family="system-ui, sans-serif" font-size="27" font-weight="800" fill="#FFFFFF" text-anchor="middle">${title}</text>
+          <text x="240" y="276" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="middle">GIRAS FASHION FACTORY</text>
+          <rect x="135" y="512" width="210" height="34" rx="17" fill="rgba(0,0,0,0.26)" />
+          <text x="240" y="534" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">WHOLESALE B2B STOCK</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
     }
-  ];
 
-    
- 
-
-    function loadItems() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [...DEFAULT_ITEMS];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_ITEMS];
-      } catch {
-        return [...DEFAULT_ITEMS];
+    const DEFAULT_ITEMS = [
+      {
+        id: 'gff-101', createdAt: 1735200800000,
+        title: 'Heavy Zari Embroidery Georgette Saree',
+        category: 'Sarees', price: 540, moq: 'Min 8 pcs',
+        fabric: 'Fox Georgette', sizes: 'Free Size + 0.8m Blouse', colors: '8 Bridal Colors',
+        seller: 'Giras Fashion Factory', city: 'Surat', phone: '9876543210',
+        rating: 4.7, desc: 'Direct Surat factory production with golden zari and sequence border. Ready stock in 8 wedding colors.',
+        images: [
+          makeVisual('#F43397', '#570D48', 'Rani Pink Zari', 'Photo 1 • Front View'),
+          makeVisual('#BE185D', '#831843', 'Pallu Work', 'Photo 2 • Pallu Detail'),
+          makeVisual('#9D174D', '#4C0519', 'Zari Border', 'Photo 3 • Border Close-up'),
+          makeVisual('#DB2777', '#831843', 'Blouse Piece', 'Photo 4 • Matching Blouse'),
+          makeVisual('#EC4899', '#9D174D', '8 Color Set', 'Photo 5 • Full Catalog')
+        ]
+      },
+      {
+        id: 'gff-102', createdAt: 1735200700000,
+        title: 'Rayon Foil Print Anarkali Kurti Pant Set',
+        category: 'Kurtis', price: 380, moq: 'Min 6 sets',
+        fabric: '14kg Heavy Rayon', sizes: 'M, L, XL, XXL', colors: '4 Festive Shades',
+        seller: 'Shree Laxmi Garments', city: 'Jaipur', phone: '9825012345',
+        rating: 4.8, desc: 'Premium Jaipur print Anarkali kurti with matching pant and soft dupatta. Fast color guarantee.',
+        images: [
+          makeVisual('#038D63', '#064E3B', 'Emerald Kurti', 'Photo 1 • Front View'),
+          makeVisual('#059669', '#065F46', 'Gota Neck', 'Photo 2 • Neck Design'),
+          makeVisual('#10B981', '#047857', 'Soft Rayon', 'Photo 3 • Fabric Feel'),
+          makeVisual('#047857', '#022C22', '3-Piece Set', 'Photo 4 • Pant & Dupatta'),
+          makeVisual('#0D9488', '#115E59', 'Size Bundle', 'Photo 5 • All Colors')
+        ]
+      },
+      {
+        id: 'gff-103', createdAt: 1735200600000,
+        title: 'Pure Cotton Unstitched Salwar Suit Material',
+        category: 'Suits', price: 420, moq: 'Min 10 sets',
+        fabric: 'Jam Cotton', sizes: 'Top 2.5m • Bot 2.5m', colors: '10 Pc Catalog',
+        seller: 'Khodiyar Textile Hub', city: 'Ahmedabad', phone: '9898011223',
+        rating: 4.5, desc: 'Daily and festive unstitched dress material bundle with printed malmal dupatta.',
+        images: [
+          makeVisual('#2563EB', '#1E3A8A', 'Royal Blue Suit', 'Photo 1 • Front Look'),
+          makeVisual('#1D4ED8', '#172554', 'Neck Thread', 'Photo 2 • Embroidery'),
+          makeVisual('#3B82F6', '#1E40AF', 'Cotton Dupatta', 'Photo 3 • Dupatta'),
+          makeVisual('#0284C7', '#0C4A6E', 'Fabric Quality', 'Photo 4 • Close-up'),
+          makeVisual('#0EA5E9', '#0369A1', '10 Pc Bundle', 'Photo 5 • Full Set')
+        ]
+      },
+      {
+        id: 'gff-104', createdAt: 1735200500000,
+        title: 'Bridal Velvet Zari Work Lehenga Choli',
+        category: 'Lehengas', price: 1850, moq: 'Min 2 pcs',
+        fabric: '9000 Micro Velvet', sizes: 'Semi-Stitched (44)', colors: 'Maroon, Red, Wine',
+        seller: 'Giras Designer Studio', city: 'Surat', phone: '9712345678',
+        rating: 4.9, desc: 'Heavy bridal lehenga with 3.5m flare, double can-can, embroidered choli, and net dupatta.',
+        images: [
+          makeVisual('#991B1B', '#450A0A', 'Bridal Maroon', 'Photo 1 • Front View'),
+          makeVisual('#B91C1C', '#7F1D1D', '3.5m Flare', 'Photo 2 • Flare Detail'),
+          makeVisual('#7F1D1D', '#450A0A', 'Heavy Choli', 'Photo 3 • Blouse Work'),
+          makeVisual('#DC2626', '#991B1B', 'Net Dupatta', 'Photo 4 • Border Look'),
+          makeVisual('#881337', '#4C0519', 'Back Design', 'Photo 5 • Full Set')
+        ]
+      },
+      {
+        id: 'gff-105', createdAt: 1735200400000,
+        title: 'Mens Pure Cotton Formal Check Shirt',
+        category: 'Menswear', price: 295, moq: 'Min 12 pcs',
+        fabric: 'Combed Cotton', sizes: 'M(38), L(40), XL(42)', colors: '6 Classic Checks',
+        seller: 'Urban Loom Menswear', city: 'Ahmedabad', phone: '9824055667',
+        rating: 4.4, desc: 'Enzyme washed pure cotton formal shirts with zero shrinkage and individual box packing.',
+        images: [
+          makeVisual('#334155', '#0F172A', 'Slate Check', 'Photo 1 • Front View'),
+          makeVisual('#475569', '#1E293B', 'Collar Detail', 'Photo 2 • Collar & Cuff'),
+          makeVisual('#1E293B', '#020617', 'Cotton Weave', 'Photo 3 • Fabric Zoom'),
+          makeVisual('#3B82F6', '#1E3A8A', 'Back Pleat', 'Photo 4 • Back View'),
+          makeVisual('#64748B', '#334155', '6 Color Pack', 'Photo 5 • Bundle')
+        ]
+      },
+      {
+        id: 'gff-106', createdAt: 1735200300000,
+        title: 'Kids Festive Kurta Pajama & Jacket Set',
+        category: 'Kids Wear', price: 340, moq: 'Min 6 sets',
+        fabric: 'Cotton Silk', sizes: 'Age 2 to 10 Years', colors: 'Mustard, Peach, Sky',
+        seller: 'Little Star Apparels', city: 'Surat', phone: '9909011224',
+        rating: 4.6, desc: 'Stylish festive kurta pajama with Nehru jacket and soft breathable cotton inner lining.',
+        images: [
+          makeVisual('#D97706', '#78350F', 'Festive Kids', 'Photo 1 • Front View'),
+          makeVisual('#F59E0B', '#B45309', 'Nehru Jacket', 'Photo 2 • Jacket Work'),
+          makeVisual('#B45309', '#451A03', 'Cotton Silk', 'Photo 3 • Fabric Detail'),
+          makeVisual('#EA580C', '#9A3412', 'Pajama Set', 'Photo 4 • Bottom Wear'),
+          makeVisual('#FBBF24', '#D97706', 'Size Series', 'Photo 5 • Pack of 6')
+        ]
+      },
+      {
+        id: 'gff-107', createdAt: 1735200200000,
+        title: 'Designer Sequence Blouse & Fabric Roll',
+        category: 'Fabrics', price: 210, moq: 'Min 20m cut',
+        fabric: 'Micro Georgette', sizes: '44 Inch Pana', colors: '12 Party Shades',
+        seller: 'Giras Heritage Mills', city: 'Surat', phone: '9876543210',
+        rating: 4.8, desc: 'Bulk blouse piece and boutique fabric rolls with uniform thread & sequence finish.',
+        images: [
+          makeVisual('#6D28D9', '#3B0764', 'Sequence Roll', 'Photo 1 • Front View'),
+          makeVisual('#7C3AED', '#4C1D95', 'Zari Weave', 'Photo 2 • Detail Weave'),
+          makeVisual('#5B21B6', '#2E1065', 'Fabric Zoom', 'Photo 3 • Texture'),
+          makeVisual('#8B5CF6', '#5B21B6', '44" Pana', 'Photo 4 • Width Check'),
+          makeVisual('#9333EA', '#581C87', '12 Shades', 'Photo 5 • Color Chart')
+        ]
+      },
+      {
+        id: 'gff-108', createdAt: 1735200100000,
+        title: 'Banarasi Silk Zari Dupatta Wholesale Lot',
+        category: 'Dupattas', price: 245, moq: 'Min 10 pcs',
+        fabric: 'Silk Blend', sizes: '2.35 Meter Length', colors: 'Assorted Festive',
+        seller: 'Lucknow Loom House', city: 'Lucknow', phone: '9839012345',
+        rating: 4.5, desc: 'Rich woven border dupattas suitable for kurtis, suits, and bridal lehengas.',
+        images: [
+          makeVisual('#0891B2', '#164E63', 'Silk Dupatta', 'Photo 1 • Front View'),
+          makeVisual('#06B6D4', '#0E7490', 'Border Work', 'Photo 2 • Zari Border'),
+          makeVisual('#0E7490', '#083344', 'Tassels', 'Photo 3 • Finish'),
+          makeVisual('#14B8A6', '#0F766E', 'Length View', 'Photo 4 • Drape'),
+          makeVisual('#22D3EE', '#0891B2', '10 Pc Lot', 'Photo 5 • Bundle')
+        ]
       }
+    ];
+
+    let items = [];
+    let likedIds = [];
+    let userRatings = {};
+    let profile = null;
+    let supabaseCfg = null;
+    let activeCat = 'All';
+    let activeSort = 'all';
+    let searchTerm = '';
+    let draftPhotos = [];
+    let activeModalItem = null;
+    let activeSlideIdx = 0;
+
+    function init() {
+      try {
+        const sItems = localStorage.getItem('gff_items_v5');
+        items = sItems ? JSON.parse(sItems) : DEFAULT_ITEMS;
+        if (!sItems) localStorage.setItem('gff_items_v5', JSON.stringify(items));
+
+        likedIds = JSON.parse(localStorage.getItem('gff_likes_v5') || '[]');
+        userRatings = JSON.parse(localStorage.getItem('gff_ratings_v5') || '{}');
+
+        const sProf = localStorage.getItem('gff_profile_v5');
+        if (sProf) {
+          profile = JSON.parse(sProf);
+          applyProfile();
+        }
+
+        const sCfg = localStorage.getItem('gff_supabase_v5');
+        if (sCfg) {
+          supabaseCfg = JSON.parse(sCfg);
+          document.getElementById('sb-url').value = supabaseCfg.url || '';
+          document.getElementById('sb-key').value = supabaseCfg.key || '';
+          document.getElementById('sb-bucket').value = supabaseCfg.bucket || 'catalog-photos';
+          attemptSupabaseSync();
+        }
+      } catch (e) {
+        items = DEFAULT_ITEMS;
+      }
+
+      renderCategories();
+      renderCatalog();
+      renderSaved();
+      renderPhotoSlots();
     }
 
-    function saveItems(items) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
     }
 
-    let items = loadItems();
-    let isAdminUnlocked = false;
+    function setSyncStatus(isLive) {
+      document.getElementById('sync-dot').classList.toggle('live', isLive);
+      document.getElementById('sync-text').textContent = isLive ? 'Live Sync' : 'Local Mode';
+    }
 
     function switchTab(tab) {
-      const isCatalog = tab === "catalog";
-      document.getElementById("catalogView").style.display = isCatalog ? "block" : "none";
-      document.getElementById("adminView").classList.toggle("active", !isCatalog);
-      document.getElementById("tabCatalog").classList.toggle("active", isCatalog);
-      document.getElementById("tabAdmin").classList.toggle("active", !isCatalog);
-      if (isCatalog) renderCatalog();
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('search-wrap').style.display = tab === 'home' ? 'block' : 'none';
+      if (tab === 'saved') renderSaved();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function unlockAdmin() {
-      const pin = document.getElementById("pinInput").value.trim();
-      if (pin !== ADMIN_PIN) {
-        alert("गलत PIN। डिफ़ॉल्ट PIN 1234 है।");
-        return;
-      }
-      isAdminUnlocked = true;
-      document.getElementById("pinGate").style.display = "none";
-      document.getElementById("addForm").style.display = "block";
+    function toggleAccordion(id) {
+      const body = document.getElementById(id);
+      const isOpen = body.classList.toggle('open');
+      document.getElementById(id + '-arrow').innerHTML = isOpen ? '&#9652;' : '&#9662;';
     }
 
-    function readFilesAsDataUrls(files, limit = 3) {
-      const chosen = Array.from(files).slice(0, limit);
-      return Promise.all(
-        chosen.map(file => new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        }))
-      );
+    function renderCategories() {
+      document.getElementById('cat-strip').innerHTML = CATEGORIES.map(c => `
+        <button class="cat-item ${activeCat === c.id ? 'active' : ''}" onclick="selectCategory('${c.id}')">
+          <div class="cat-ring"><div class="cat-circle">${c.icon}</div></div>
+          <span class="cat-label">${c.label}</span>
+        </button>
+      `).join('');
     }
 
-    async function addSaree(e) {
-      e.preventDefault();
-      const name = document.getElementById("sareeName").value.trim();
-      const price = Number(document.getElementById("sareePrice").value);
-      const phone = document.getElementById("sareePhone").value.replace(/\D/g, "");
-      const desc = document.getElementById("sareeDesc").value.trim();
-      const files = document.getElementById("sareePhotos").files;
-      const photos = files.length ? await readFilesAsDataUrls(files, 3) : [];
-
-      const cleanPhone = phone.length === 10 ? "91" + phone : phone;
-
-      items.unshift({
-        id: "saree-" + Date.now(),
-        name,
-        price,
-        phone: cleanPhone,
-        desc,
-        photos,
-        likes: 0,
-        rating: 5
-      });
-      saveItems(items);
-      e.target.reset();
-      alert("साड़ी सेव हो गई!");
-      switchTab("catalog");
-    }
-
-    function toggleLike(id) {
-      items = items.map(it => it.id === id ? { ...it, likes: (it.likes || 0) + 1 } : it);
-      saveItems(items);
+    function selectCategory(cat) {
+      activeCat = cat;
+      renderCategories();
       renderCatalog();
     }
 
-    function setRating(id, rating) {
-      items = items.map(it => it.id === id ? { ...it, rating } : it);
-      saveItems(items);
+    function setSort(sort) {
+      activeSort = sort;
+      document.querySelectorAll('.sort-chip').forEach(c => c.classList.toggle('active', c.dataset.sort === sort));
       renderCatalog();
     }
 
-    function deleteSaree(id) {
-      if (!isAdminUnlocked) return;
-      items = items.filter(it => it.id !== id);
-      saveItems(items);
+    function handleSearch(val) {
+      searchTerm = val.trim().toLowerCase();
+      document.getElementById('search-clear').style.display = searchTerm ? 'flex' : 'none';
       renderCatalog();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+
+    function resetFilters() {
+      activeCat = 'All';
+      setSort('all');
+      clearSearch();
+      renderCategories();
+    }
+
+    function cardHTML(item) {
+      const liked = likedIds.includes(item.id);
+      const count = (item.images && item.images.length) || 1;
+      const rating = userRatings[item.id] || item.rating;
+      return `
+        <div class="product-card" onclick="openModal('${item.id}')">
+          <div class="card-img-wrap">
+            <img src="${item.images[0]}" alt="${item.title}" loading="lazy" />
+            ${count > 1 ? `<div class="photos-pill">&#128247; ${count} Photos</div>` : ''}
+            <button class="heart-btn ${liked ? 'liked' : ''}" onclick="event.stopPropagation(); toggleLike('${item.id}')">
+              ${liked ? '&#9829;' : '&#9825;'}
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="card-price-row">
+              <span class="card-price">&#8377;${item.price}</span>
+              <span class="card-price-unit">/pc</span>
+            </div>
+            <div class="card-tags">
+              <span class="moq-badge">${item.moq}</span>
+              <span class="cat-tag">${item.category}</span>
+            </div>
+            <div class="card-footer">
+              <span class="rating-badge">${Number(rating).toFixed(1)} &#9733;</span>
+              <span class="city-text">${item.city} &bull; ${item.seller}</span>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderCatalog() {
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const grid = document.getElementById("catalogGrid");
-      const filtered = items.filter(it =>
-        !q ||
-        it.name.toLowerCase().includes(q) ||
-        String(it.price).includes(q) ||
-        (it.desc || "").toLowerCase().includes(q)
-      );
+      let list = items.filter(item => {
+        const matchCat = activeCat === 'All' || item.category === activeCat;
+        const matchQ = !searchTerm ||
+          item.title.toLowerCase().includes(searchTerm) ||
+          item.category.toLowerCase().includes(searchTerm) ||
+          item.fabric.toLowerCase().includes(searchTerm) ||
+          item.seller.toLowerCase().includes(searchTerm) ||
+          item.city.toLowerCase().includes(searchTerm);
+        return matchCat && matchQ;
+      });
 
-      grid.innerHTML = filtered.map(it => {
-        const waText = encodeURIComponent(`नमस्ते, मुझे "${it.name}" (₹${it.price}) की जानकारी चाहिए।`);
-        const imgs = (it.photos && it.photos.length)
-          ? it.photos.map(src => `<img src="${src}" alt="${escapeHtml(it.name)}" />`).join("")
-          : `<div style="height:220px;display:flex;align-items:center;justify-content:center;color:#CBD5E1;width:100%;">फ़ोटो उपलब्ध नहीं</div>`;
-
-        const starsHtml = [1,2,3,4,5].map(n =>
-          `<button onclick="setRating('${it.id}', ${n})">${n <= (it.rating || 5) ? "★" : "☆"}</button>`
-        ).join("");
-
-        return `
-          <article class="card">
-            <div class="photos">${imgs}</div>
-            <div class="card-body">
-              <div class="price">₹${Number(it.price).toLocaleString("en-IN")}</div>
-              <div class="title">${escapeHtml(it.name)}</div>
-              <div class="desc">${escapeHtml(it.desc || "")}</div>
-              <div class="meta-row">
-                <button class="like-btn" onclick="toggleLike('${it.id}')">♥ ${it.likes || 0}</button>
-                <div class="stars">${starsHtml}</div>
-              </div>
-              <div class="actions">
-                <a class="btn btn-call" href="tel:${it.phone}">कॉल करें</a>
-                <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${it.phone}?text=${waText}">WhatsApp</a>
-              </div>
-              ${isAdminUnlocked ? `<button class="danger-btn" onclick="deleteSaree('${it.id}')">हटाएं</button>` : ""}
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    async function shareCatalog() {
-      const url = window.location.href;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Giras Saree Factory", url });
-          return;
-        } catch {}
+      if (activeSort === 'latest') {
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      } else if (activeSort === 'price_asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (activeSort === 'price_desc') {
+        list.sort((a, b) => b.price - a.price);
       }
-      navigator.clipboard?.writeText(url);
-      alert("लिंक कॉपी हो गया!");
+
+      document.getElementById('feed-heading').textContent = activeCat === 'All' ? 'Wholesale Catalog' : activeCat;
+      document.getElementById('feed-count').textContent = `${list.length} Items`;
+
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-home');
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+      } else {
+        empty.style.display = 'none';
+        grid.innerHTML = list.map(cardHTML).join('');
+      }
     }
 
-    renderCatalog();
+    function toggleLike(id) {
+      if (likedIds.includes(id)) {
+        likedIds = likedIds.filter(x => x !== id);
+        showToast('Removed from Saved');
+      } else {
+        likedIds.push(id);
+        showToast('Saved to Wishlist!');
+      }
+      localStorage.setItem('gff_likes_v5', JSON.stringify(likedIds));
+      renderCatalog();
+      renderSaved();
+      if (activeModalItem && activeModalItem.id === id) {
+        document.getElementById('modal-like-btn').innerHTML = likedIds.includes(id)
+          ? '<span style="color:var(--primary)">&#9829;</span>' : '&#9825;';
+      }
+    }
+
+    function renderSaved() {
+      const saved = items.filter(i => likedIds.includes(i.id));
+      document.getElementById('saved-count').textContent = `${saved.length} Saved`;
+      const badge = document.getElementById('nav-saved-badge');
+      badge.textContent = saved.length;
+      badge.classList.toggle('show', saved.length > 0);
+
+      const grid = document.getElementById('saved-grid');
+      const empty = document.getElementById('empty-saved');
+      if (!saved.length) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+      } else {
+        empty.style.display = 'none';
+        grid.innerHTML = saved.map(cardHTML).join('');
+      }
+    }
+
+    function openModal(id) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      activeModalItem = item;
+      activeSlideIdx = 0;
+
+      document.getElementById('modal-top-cat').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-price').textContent = '₹' + item.price;
+      document.getElementById('modal-rating').textContent = Number(userRatings[item.id] || item.rating).toFixed(1) + ' ★';
+      document.getElementById('modal-moq').textContent = item.moq;
+      document.getElementById('modal-fabric').textContent = item.fabric;
+      document.getElementById('modal-sizes').textContent = item.sizes || 'Free Size / Assorted';
+      document.getElementById('modal-colors').textContent = item.colors || 'Multi Color Set';
+      document.getElementById('modal-cat-val').textContent = item.category;
+      document.getElementById('modal-shop-name').textContent = item.seller;
+      document.getElementById('modal-shop-city').textContent = item.city + ' • Direct Manufacturer';
+      document.getElementById('modal-seller-init').textContent = (item.seller || 'GF').slice(0, 2).toUpperCase();
+      document.getElementById('modal-desc').textContent = item.desc || 'Direct wholesale stock available at factory price.';
+
+      document.getElementById('modal-like-btn').innerHTML = likedIds.includes(item.id)
+        ? '<span style="color:var(--primary)">&#9829;</span>' : '&#9825;';
+
+      const cleanPhone = (item.phone || '9876543210').replace(/\D/g, '');
+      const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+      const msg = encodeURIComponent(
+        `Namaste ${item.seller}! I am interested in this wholesale item on *Giras Fashion Factory*:\n\n` +
+        `• Item: ${item.title}\n• Rate: ₹${item.price}/pc\n• MOQ: ${item.moq}\n\nPlease share stock & dispatch details.`
+      );
+      document.getElementById('btn-wa').href = `https://wa.me/${waPhone}?text=${msg}`;
+      document.getElementById('btn-call').href = `tel:${cleanPhone}`;
+
+      renderStars(userRatings[item.id] || 0);
+      renderGallery();
+      document.getElementById('detail-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderStars(selected) {
+      document.getElementById('stars-row').innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" class="star-btn ${n <= selected ? 'lit' : ''}" onclick="rateItem(${n})">&#9733;</button>
+      `).join('');
+      document.getElementById('rate-label').textContent = selected ? `You rated ${selected} / 5 stars` : 'Tap stars to rate quality';
+    }
+
+    function rateItem(stars) {
+      if (!activeModalItem) return;
+      userRatings[activeModalItem.id] = stars;
+      localStorage.setItem('gff_ratings_v5', JSON.stringify(userRatings));
+      renderStars(stars);
+      document.getElementById('modal-rating').textContent = stars.toFixed(1) + ' ★';
+      renderCatalog();
+      showToast(`Thanks! Rated ${stars} stars`);
+    }
+
+    function renderGallery() {
+      const imgs = activeModalItem.images;
+      document.getElementById('modal-main-img').src = imgs[activeSlideIdx];
+      document.getElementById('gallery-counter').textContent = `${activeSlideIdx + 1} / ${imgs.length}`;
+      document.getElementById('gallery-dots').innerHTML = imgs.map((_, i) => `
+        <span class="g-dot ${i === activeSlideIdx ? 'active' : ''}"></span>
+      `).join('');
+      document.getElementById('gallery-thumbs').innerHTML = imgs.map((src, i) => `
+        <div class="g-thumb ${i === activeSlideIdx ? 'active' : ''}" onclick="setSlide(${i})">
+          <img src="${src}" alt="Thumb ${i + 1}" />
+        </div>
+      `).join('');
+    }
+
+    function setSlide(i) { activeSlideIdx = i; renderGallery(); }
+    function moveSlide(step) {
+      const len = activeModalItem.images.length;
+      activeSlideIdx = (activeSlideIdx + step + len) % len;
+      renderGallery();
+    }
+    function toggleModalLike() { if (activeModalItem) toggleLike(activeModalItem.id); }
+    function closeModal() {
+      document.getElementById('detail-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function shareActiveItem() {
+      if (!activeModalItem) return;
+      const shareText = `${activeModalItem.title} — ₹${activeModalItem.price}/pc (${activeModalItem.moq}) on Giras Fashion Factory`;
+      if (navigator.share) {
+        navigator.share({ title: 'Giras Fashion Factory', text: shareText, url: window.location.href }).catch(() => {});
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = shareText + ' ' + window.location.href;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('Listing link copied!');
+      }
+    }
+
+    function openTermsModal() { document.getElementById('terms-modal').classList.add('open'); }
+    function closeTermsModal() { document.getElementById('terms-modal').classList.remove('open'); }
+
+    function renderPhotoSlots() {
+      const box = document.getElementById('photo-slots');
+      let html = '';
+      for (let i = 0; i < 5; i++) {
+        if (draftPhotos[i]) {
+          html += `
+            <div class="photo-slot" style="border-style:solid; border-color:var(--primary);">
+              <img src="${draftPhotos[i]}" alt="Photo ${i + 1}" />
+              <button type="button" class="slot-remove" onclick="removeDraftPhoto(${i})">&#10005;</button>
+            </div>
+          `;
+        } else {
+          html += `<div class="photo-slot"><span>+${i + 1}</span><span>Photo</span></div>`;
+        }
+      }
+      box.innerHTML = html;
+    }
+
+    function removeDraftPhoto(i) { draftPhotos.splice(i, 1); renderPhotoSlots(); }
+
+    function handleFileUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        if (draftPhotos.length >= 5) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          if (draftPhotos.length < 5) {
+            draftPhotos.push(ev.target.result);
+            renderPhotoSlots();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function toggleUrlRow() { document.getElementById('url-row').classList.toggle('show'); }
+
+    function addUrlPhoto() {
+      const inp = document.getElementById('url-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (draftPhotos.length >= 5) return showToast('Max 5 photos allowed');
+      draftPhotos.push(val);
+      inp.value = '';
+      renderPhotoSlots();
+      showToast('Photo URL added!');
+    }
+
+    function publishItem(e) {
+      e.preventDefault();
+      const title = document.getElementById('f-title').value.trim();
+      const category = document.getElementById('f-category').value;
+      const price = Number(document.getElementById('f-price').value);
+      const moq = document.getElementById('f-moq').value.trim();
+      const fabric = document.getElementById('f-fabric').value.trim();
+      const sizes = document.getElementById('f-sizes').value.trim() || 'Free Size / Assorted';
+      const colors = document.getElementById('f-colors').value.trim() || 'Multi Color Set';
+      const seller = document.getElementById('f-seller').value.trim();
+      const city = document.getElementById('f-city').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const desc = document.getElementById('f-desc').value.trim();
+
+      const images = draftPhotos.length
+        ? [...draftPhotos]
+        : [
+            makeVisual('#F43397', '#570D48', category, 'Photo 1 • Front View'),
+            makeVisual('#BE185D', '#831843', title.slice(0, 14), 'Photo 2 • Detail'),
+            makeVisual('#038D63', '#064E3B', fabric.slice(0, 14), 'Photo 3 • Fabric'),
+            makeVisual('#2563EB', '#1E3A8A', 'Wholesale Set', 'Photo 4 • Full Set'),
+            makeVisual('#570D48', '#1F2937', city, 'Photo 5 • Packing')
+          ];
+
+      const newItem = {
+        id: 'gff-' + Date.now(), createdAt: Date.now(),
+        title, category, price, moq, fabric, sizes, colors, seller, city, phone,
+        rating: 4.5, desc, images
+      };
+
+      items.unshift(newItem);
+      try {
+        localStorage.setItem('gff_items_v5', JSON.stringify(items));
+      } catch (err) {
+        showToast('Storage almost full; use fewer/smaller photos');
+      }
+
+      e.target.reset();
+      draftPhotos = [];
+      renderPhotoSlots();
+      if (profile) applyProfile();
+      renderCatalog();
+      showToast('Wholesale item published!');
+      switchTab('home');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      profile = {
+        name: document.getElementById('p-name').value.trim(),
+        business: document.getElementById('p-business').value.trim(),
+        city: document.getElementById('p-city').value.trim(),
+        phone: document.getElementById('p-phone').value.trim()
+      };
+      localStorage.setItem('gff_profile_v5', JSON.stringify(profile));
+      applyProfile();
+      showToast('Seller profile saved!');
+    }
+
+    function applyProfile() {
+      if (!profile) return;
+      document.getElementById('prof-hero-name').textContent = profile.business;
+      document.getElementById('prof-hero-meta').textContent = `${profile.name} • ${profile.city} • +91 ${profile.phone}`;
+      document.getElementById('prof-avatar').textContent = profile.business.slice(0, 2).toUpperCase();
+
+      document.getElementById('p-name').value = profile.name || '';
+      document.getElementById('p-business').value = profile.business || '';
+      document.getElementById('p-city').value = profile.city || '';
+      document.getElementById('p-phone').value = profile.phone || '';
+
+      document.getElementById('f-seller').value = profile.business || '';
+      document.getElementById('f-city').value = profile.city || '';
+      document.getElementById('f-phone').value = profile.phone || '';
+    }
+
+    async function saveSupabaseConfig() {
+      const url = document.getElementById('sb-url').value.trim().replace(/\/$/, '');
+      const key = document.getElementById('sb-key').value.trim();
+      const bucket = document.getElementById('sb-bucket').value.trim() || 'catalog-photos';
+      if (!url || !key) {
+        showToast('Enter both Project URL & Anon Key');
+        return;
+      }
+      supabaseCfg = { url, key, bucket };
+      localStorage.setItem('gff_supabase_v5', JSON.stringify(supabaseCfg));
+      await attemptSupabaseSync();
+    }
+
+    function clearSupabaseConfig() {
+      supabaseCfg = null;
+      localStorage.removeItem('gff_supabase_v5');
+      document.getElementById('sb-url').value = '';
+      document.getElementById('sb-key').value = '';
+      setSyncStatus(false);
+      showToast('Switched to Local Mode');
+    }
+
+    async function attemptSupabaseSync() {
+      if (!supabaseCfg || !supabaseCfg.url || !supabaseCfg.key) {
+        setSyncStatus(false);
+        return;
+      }
+      try {
+        const res = await fetch(`${supabaseCfg.url}/rest/v1/products?select=*&limit=50`, {
+          headers: {
+            apikey: supabaseCfg.key,
+            Authorization: `Bearer ${supabaseCfg.key}`
+          }
+        });
+        if (!res.ok) throw new Error('Sync unavailable');
+        setSyncStatus(true);
+        showToast('Supabase Live Sync connected!');
+      } catch (err) {
+        setSyncStatus(false);
+        showToast('Using Local Mode (Supabase unreachable)');
+      }
+    }
+
+    window.onload = init;
   </script>
 </body>
 </html>
