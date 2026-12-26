@@ -267,22 +267,28 @@
     <button id="tabAdmin" onclick="switchTab('admin')">नई साड़ी डालें</button>
   </nav>
 
-  <script>
-    const ADMIN_PIN = "1234";
-    const STORAGE_KEY = "giras_saree_catalog_v1";
+<script>
+  const ADMIN_PIN = "1234";
+  const SUPABASE_URL = "https://doweiqnagqcaheewdpeh.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JrCUFrElt87HkXJf95k5sA_wiXmaJL9";
+  const STORAGE_BUCKET = "catalog-photos";
+  const STORAGE_KEY = "giras_saree_catalog_v1";
 
-    const DEFAULT_ITEMS = [
-      {
-        id: "demo-1",
-        name: "Giras Special Georgette Saree",
-        price: 599,
-        phone: "919999999999",
-        desc: "होलसेल सेट उपलब्ध, लेस बॉर्डर फिनिशिंग के साथ।",
-        photos: [],
-        likes: 0,
-        rating: 5
-      }
-    ];
+  const DEFAULT_ITEMS = [
+    {
+      id: "demo-1",
+      name: "Giras Special Georgette Saree",
+      price: 599,
+      phone: "919999999999",
+      desc: "होलसेल सेट उपलब्ध, लेस बॉर्डर फिनिशिंग के साथ।",
+      photos: [],
+      likes: 0,
+      rating: 5
+    }
+  ];
+
+    
+ 
 
     function loadItems() {
       try {
